@@ -5,13 +5,20 @@
 
 Kubernetes is an open-source container orchestration platform that automates the deployment, scaling, and management of containerized applications. It turns a collection of individual servers (nodes) into a single, unified computing resource that self-heals and scales based on demand.
 
+---
 ## Resources
 
-- [Kubernetes Documentation: Concepts](https://kubernetes.io/docs/concepts/)
-- [K8s Interactive Tutorials](https://kubernetes.io/docs/tutorials/kubernetes-basics/)
-- [Kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
-- [Helm: The K8s Package Manager](https://helm.sh/)
+- **Deep Dives**
+	- [Workloads](workloads.md) — ReplicaSet, StatefulSet, DaemonSet, Job/CronJob
+	- [Rollouts](rollouts.md) — `maxSurge` / `maxUnavailable`, `kubectl rollout`, PodDisruptionBudgets, spreading replicas
+	- [ArgoCD & GitOps](argocd.md) — push vs pull deploys, Argo CD, Argo Rollouts
+- **Docs & References**
+	- [Kubernetes Documentation: Concepts](https://kubernetes.io/docs/concepts/)
+	- [K8s Interactive Tutorials](https://kubernetes.io/docs/tutorials/kubernetes-basics/)
+	- [Kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
+	- [Helm: The K8s Package Manager](https://helm.sh/)
 
+---
 ## Core Concepts
 
 - **Cluster & Nodes:** A cluster consists of a **Control Plane** (the brain) and multiple **Worker Nodes** (the muscle—usually VPSes or bare metal). A cluster is the entire environment — all nodes, all pods, all services.
@@ -23,14 +30,6 @@ Kubernetes is an open-source container orchestration platform that automates the
 - **Horizontal Scaling:** Automatically increases or decreases the number of pods based on CPU/RAM usage or custom metrics.
 - **Declarative Updates:** Supports "Rolling Updates" where new versions are deployed one by one, ensuring zero downtime during releases.
 - **Bin Packing:** Intelligently places containers on nodes to maximize resource utilization and minimize infrastructure costs. Multiple pods from completely different deployments share the same node — K8s schedules them based on available CPU/memory.
-
----
-
-## Workloads & Rollouts
-
-- [Workloads](workloads.md) — ReplicaSet, StatefulSet, DaemonSet, Job/CronJob
-- [Rollouts](rollouts.md) — `maxSurge` / `maxUnavailable`, `kubectl rollout`, PodDisruptionBudgets, spreading replicas
-- [ArgoCD & GitOps](argocd.md) — push vs pull deploys, Argo CD, Argo Rollouts
 
 ---
 
