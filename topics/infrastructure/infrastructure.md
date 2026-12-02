@@ -4,7 +4,7 @@
 
 Build → ship → run. Deployment pipelines, release strategies, and case studies.
 
-Concept notes here; tool reference under [Technologies](../../../technologies/technologies.md) (Docker, AWS, GitHub Actions, Kubernetes).
+Concept notes here; tool reference under [Technologies](../../technologies/technologies.md) (Docker, AWS, GitHub Actions, Kubernetes).
 
 ---
 ## Resources

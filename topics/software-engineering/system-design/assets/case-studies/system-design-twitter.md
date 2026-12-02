@@ -4,5 +4,5 @@ Twitter is an online social media platform that enables users to make posts (twe
 
 Tools I'll be using for the drawings: [Excalidraw](https://excalidraw.com/)
 
-![system-design-twitter](system-design-twitter.png)
-[system-design-twitter](system-design-twitter.png)
+![system-design-twitter](assets/images/system-design-twitter.png)
+[system-design-twitter](assets/images/system-design-twitter.png)

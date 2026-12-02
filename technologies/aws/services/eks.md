@@ -6,7 +6,7 @@
 
 Kubernetes fundamentals: [Kubernetes](../../kubernetes/kubernetes.md). Images from [ECR](ecr.md). Container alternative without K8s: [ECS](ecs.md).
 
-Part of: [Amazon Web Services](aws.md).
+Part of: [Amazon Web Services](../aws.md).
 
 ---
 

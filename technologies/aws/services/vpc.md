@@ -4,7 +4,7 @@
 
 **VPC** is your isolated network inside AWS — CIDR blocks, subnets, routing, and gateways. Every regional resource that needs private IP addressing ([EC2](ec2.md), [ECS](ecs.md) tasks, [EKS](eks.md) nodes/pods, [RDS](rds.md)) lives in a VPC.
 
-Part of: [Amazon Web Services](aws.md). Security groups are VPC-scoped; IAM controls API access, not packet flow.
+Part of: [Amazon Web Services](../aws.md). Security groups are VPC-scoped; IAM controls API access, not packet flow.
 
 ---
 

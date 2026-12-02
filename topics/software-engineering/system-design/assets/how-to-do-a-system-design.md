@@ -2,7 +2,7 @@
 
 Generally, all System Designs follow the same strategy.
 
-![system-design-plan](system-design-plan.png)
+![system-design-plan](assets/system-design-plan.png)
 
 ---
 ## Requirements

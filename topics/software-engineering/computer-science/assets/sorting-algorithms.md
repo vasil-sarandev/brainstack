@@ -13,7 +13,7 @@ Bubble sort is a simple sorting algorithm that repeatedly steps through the list
 
 **Time complexity**: `O(n^2)`
 
-![bubble-sort](bubble-sort.gif)
+![bubble-sort](assets/images/sorting-algorithms/bubble-sort.gif)
 
 ---
 ### Selection Sort
@@ -22,7 +22,7 @@ Selection sort is a sorting algorithm that selects the smallest unsorted item in
 
 **Time complexity**: `O(n^2)`
 
-![selection-sort](selection-sort.gif)
+![selection-sort](assets/images/sorting-algorithms/selection-sort.gif)
 
 ---
 ### Insertion Sort
@@ -33,7 +33,7 @@ It is much less efficient on large lists than more advanced algorithms such as q
 
 **Time complexity:** `O(n^2)`
 
-![insertion-sort](insertion-sort.gif)
+![insertion-sort](assets/images/sorting-algorithms/insertion-sort.gif)
 
 ---
 ### Heap Sort
@@ -42,7 +42,7 @@ Heap Sort is an efficient, comparison-based sorting algorithm that reorganizes a
 
 **Time complexity:** `O(n logn)`
 
-![heapsort](heapsort.gif)
+![heapsort](assets/images/sorting-algorithms/heapsort.gif)
 
 А run of heapsort sorting an array of randomly permuted values. In the first stage of the algorithm the array elements are reordered to satisfy the heap property. Before the actual sorting takes place, the heap tree structure is shown briefly for illustration.
 
@@ -55,7 +55,7 @@ Quicksort is a divide-and-conquer algorithm. It works by selecting a 'pivot' ele
 
 **Time complexity:** `O(n logn)` (worst case is `O(n^2))
 
-![quicksort](quicksort.gif)
+![quicksort](assets/images/sorting-algorithms/quicksort.gif)
 
 ---
 ### Merge Sort
@@ -66,9 +66,9 @@ Merge sort is a divide-and-conquer algorithm that was invented by John von Neuma
 
 **Time complexity:** `O(n logn)`
 
-![mergesort](mergesort.gif)
+![mergesort](assets/images/sorting-algorithms/mergesort.gif)
 
 ---
 ### Sorting Algorithms Big O Notation
 
-![algorithms-cheatsheet](algorithms-cheatsheet.png)
+![algorithms-cheatsheet](assets/images/sorting-algorithms/algorithms-cheatsheet.png)

@@ -4,7 +4,7 @@
 
 **EC2** provides resizable virtual servers (**instances**) in AWS. It is the default compute layer underneath many other services — ECS container instances, EKS worker nodes, bastion hosts, and single-VM app deploys (Docker on EC2).
 
-Part of: [Amazon Web Services](aws.md). Often paired with [ECS](ecs.md), [EKS](eks.md), and images from [ECR](ecr.md).
+Part of: [Amazon Web Services](../aws.md). Often paired with [ECS](ecs.md), [EKS](eks.md), and images from [ECR](ecr.md).
 
 ---
 

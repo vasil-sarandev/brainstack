@@ -4,7 +4,7 @@
 
 **ECS** is AWS’s native container orchestrator. You define **tasks** (containers + CPU/RAM + env) and **services** (long-running desired count), and ECS schedules them on **Fargate** (serverless) or **EC2** instances you manage.
 
-Part of: [Amazon Web Services](aws.md). Images from [ECR](ecr.md); HTTP traffic usually via ALB. Alternative on AWS: [EKS](eks.md) (Kubernetes).
+Part of: [Amazon Web Services](../aws.md). Images from [ECR](ecr.md); HTTP traffic usually via ALB. Alternative on AWS: [EKS](eks.md) (Kubernetes).
 
 ---
 
@@ -169,6 +169,6 @@ Capacity provider / ASG  →  more/fewer EC2 hosts (EC2 launch type only)
 
 ## ECS vs EKS
 
-Choose **ECS** when you want AWS-native APIs, fewer moving parts, and no Kubernetes operational surface. Choose **[EKS](eks.md)** when you need K8s ecosystem (Helm charts, operators, HPA/custom metrics patterns from [Kubernetes](../../../kubernetes/kubernetes.md)).
+Choose **ECS** when you want AWS-native APIs, fewer moving parts, and no Kubernetes operational surface. Choose **[EKS](eks.md)** when you need K8s ecosystem (Helm charts, operators, HPA/custom metrics patterns from [Kubernetes](../../kubernetes/kubernetes.md)).
 
 ---

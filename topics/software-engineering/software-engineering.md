@@ -16,6 +16,6 @@ Fundamentals, design patterns, system design, and backend engineering — the co
 ## Related
 
 - [Infrastructure](../infrastructure/infrastructure.md) — deploy and run what you design here
-- [Technologies](../../../technologies/technologies.md) — frameworks and tools referenced throughout
+- [Technologies](../../technologies/technologies.md) — frameworks and tools referenced throughout
 
 ---

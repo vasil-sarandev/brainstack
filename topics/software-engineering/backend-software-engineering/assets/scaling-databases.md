@@ -66,7 +66,7 @@ Relational databases slow down as the volume of records in a table increases. Se
 
 Implementing sharding is an effective strategy to overcome these challenges, as it divides the large datasets into manageable segments, enhancing search efficiency and overall performance.
 
-![Shards example](shards-example.png)
+![Shards example](assets/images/shards-example.png)
 
 Use cases:
 

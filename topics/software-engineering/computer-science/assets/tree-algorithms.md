@@ -18,7 +18,7 @@ def preOrderTraversal(node):
     preOrderTraversal(node.right)
 ```
 
-![preorder-traversal](preorder-traversal.gif)
+![preorder-traversal](assets/images/tree-algorithms/preorder-traversal.gif)
 
 ---
 ### In-Order Traversal
@@ -34,7 +34,7 @@ def inOrderTraversal(node):
     inOrderTraversal(node.right)
 ```
 
-![inorder-traversal](inorder-traversal.gif)
+![inorder-traversal](assets/images/tree-algorithms/inorder-traversal.gif)
 
 ---
 ### Post-Order Traversal
@@ -52,7 +52,7 @@ def postOrderTraversal(node):
     print(node.data, end=", ")
 ```
 
-![postorder-traversal](postorder-traversal.gif)
+![postorder-traversal](assets/images/tree-algorithms/postorder-traversal.gif)
 
 ---
 ### Breadth-First Search

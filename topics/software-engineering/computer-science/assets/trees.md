@@ -10,7 +10,7 @@ A tree is non-linear and a hierarchical data structure consisting of a collectio
 
 A binary tree is a tree data structure in which each node has at most two children, which are referred to as the left child and the right child.
 
-![binary_tree](binary_tree.png)
+![binary_tree](assets/images/trees/binary_tree.png)
 
 
 ---
@@ -19,7 +19,7 @@ A binary tree is a tree data structure in which each node has at most two childr
 A binary search tree, also called an ordered or sorted binary tree, is a rooted binary tree data structure with the key of each internal node being greater than all the keys in the respective node’s left subtree and less than the ones in its right subtree.
 
 
-![binary_search_tree](binary_search_tree.png)
+![binary_search_tree](assets/images/trees/binary_search_tree.png)
 
 ### BST Java Implementation
 
@@ -88,14 +88,14 @@ public class BinaryTree {
 
 A full Binary tree is a special type of binary tree in which every parent node/internal node has either two or no children. It is also known as a proper binary tree.
 
-![full_binary_tree](full_binary_tree.webp)
+![full_binary_tree](assets/images/trees/full_binary_tree.webp)
 
 ---
 ## Complete Binary Tree
 
 A complete binary tree is a special type of binary tree where all the levels of the tree are filled completely except the lowest level nodes which are filled from as left as possible.
 
-![complete_binary_tree](complete_binary_tree.webp)
+![complete_binary_tree](assets/images/trees/complete_binary_tree.webp)
 
 ---
 ## Heap
@@ -106,13 +106,13 @@ Heap is a tree-based data structure that follows the properties of a complete bi
 
 The root is the smallest node and the data contained in each node is less than (or equal to) the node's children.
 
-[min-heap](min-heap.png)
+[min-heap](assets/images/trees/min-heap.png)
 
 ### Max Heap
 
 The root is the biggest node and the data contained in each node is more than (or equal to) the node's children.
 
-![max-heap](max-heap.png)
+![max-heap](assets/images/trees/max-heap.png)
 
 
 ---
@@ -120,7 +120,7 @@ The root is the biggest node and the data contained in each node is more than (o
 
 A balanced binary tree, also referred to as a height-balanced binary tree, is defined as a binary tree in which the height of the left and right subtree of any node differ by not more than 1.
 
-![balanced_tree](balanced_tree.png)
+![balanced_tree](assets/images/trees/balanced_tree.png)
 
 ---
 ## Unbalanced Tree

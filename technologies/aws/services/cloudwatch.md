@@ -4,7 +4,7 @@
 
 **CloudWatch** is AWS’s observability layer: **metrics**, **logs**, and **alarms** for almost every service. It is how you see what workloads are doing and trigger reactions — EC2 ASG scaling, ECS service auto scaling, on-call pages, and dashboards all lean on it.
 
-Part of: [Amazon Web Services](aws.md).
+Part of: [Amazon Web Services](../aws.md).
 
 ---
 

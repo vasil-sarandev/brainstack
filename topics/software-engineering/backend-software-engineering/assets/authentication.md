@@ -26,7 +26,7 @@ A common way to use JWTs is OAuth Bearer Tokens.
 
 ### JWT structure example
 
-![JWT Structure](jwt-decoded.png)
+![JWT Structure](assets/images/jwt-decoded.png)
 
 ### How JWT works
 
@@ -71,7 +71,7 @@ Developers build a lot of APIs. The API Economy is a common buzzword you might h
 
 If you’ve ever seen one of the dialogs below, that’s what we’re talking about. This is an application asking if it can access data on your behalf.
 
-![OAuth example](oauth.png)
+![OAuth example](assets/images/oauth.png)
 
 This is OAuth.
 

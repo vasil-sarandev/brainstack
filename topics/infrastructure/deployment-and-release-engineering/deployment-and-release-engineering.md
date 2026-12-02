@@ -4,7 +4,7 @@
 
 How software is **built once**, **shipped** as an immutable artifact, and **run** in production — plus strategies for releasing safely and recovering when things go wrong.
 
-Concept notes live here; tool-specific details stay under [technologies](../../../../technologies/docker/docker.md).
+Concept notes live here; tool-specific details stay under [technologies](../../../technologies/docker/docker.md).
 
 ---
 ## Resources
