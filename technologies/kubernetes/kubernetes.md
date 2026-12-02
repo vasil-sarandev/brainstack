@@ -172,6 +172,19 @@ Helm is the K8s package manager. Instead of writing raw K8s manifests (Deploymen
 values.yaml  +  chart template  →  helm upgrade  →  K8s Deployment + Service + HPA
 ```
 
+- **Chart** — a versioned package of K8s manifest templates (Go templating) plus default `values.yaml`.
+- **Values** — config injected into the templates. Override order (later wins): chart defaults → `-f values-prod.yaml` → `--set key=value`.
+- **Release** — one installed instance of a chart in a cluster, identified by name + namespace. The same chart can be installed many times as different releases.
+- **Revision** — every `install`/`upgrade` creates a new numbered revision of the release, which is what makes rollbacks possible.
+- **Repository** — where charts are published and pulled from (HTTP repo or OCI registry, e.g. ECR).
+
+```bash
+helm upgrade --install <release> <chart> -f values.yaml -n <namespace>   # install or upgrade (idempotent)
+helm template <release> <chart> -f values.yaml                          # render manifests locally, no apply
+helm history <release>                                                  # list revisions
+helm rollback <release> <revision>                                      # roll back to a previous revision
+```
+
 A typical flow in CI/CD:
 1. Merge to master
 2. GitHub Actions calls a shared `helm-deploy.yml` workflow

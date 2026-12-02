@@ -95,49 +95,27 @@ Set partition count to a realistic `maxPods` ceiling — there's no benefit in 2
 
 ---
 
-## Dead Letter Queues (DLQ)
+## Delivery Semantics & Idempotency
 
-A DLQ is a separate topic where messages are routed when a consumer fails to process them after all retries are exhausted. Instead of blocking the partition (which would halt all subsequent messages) or silently dropping the message, it gets parked in the DLQ for later inspection or reprocessing.
+Kafka is **at least once** by default: the consumer commits the offset **after** processing, so a crash between processing and commit (or a rebalance) means the message is re-delivered. Consumers should be idempotent — see [System Design — Idempotent Consumers](../../topics/software-engineering/system-design/system-design.md#Idempotent%20Consumers).
 
-### The problem DLQs solve
+- **Producer side** — `enable.idempotence=true` (default since Kafka 3.0) stops producer retries from writing duplicates to the topic.
+- **Exactly-once (EOS)** — Kafka transactions (`transactional.id` + `isolation.level=read_committed`) make consume → produce atomic, but only within Kafka. Side effects in a DB or external API still need an idempotent consumer.
 
-Kafka consumers commit offsets to track progress. If a message fails and the consumer doesn't commit its offset, it will re-consume the same message on the next poll — potentially forever. This is called a **poison pill**: one bad message blocks the entire partition.
+---
 
-```
-Partition 0:  [msg1 ✓] [msg2 ✓] [msg3 💀] [msg4 waiting...] [msg5 waiting...]
-                                     ↑ consumer keeps retrying, nothing else moves
-```
+## Retries & Dead Letter Queues (DLQ)
 
-### How it works
+If a message keeps failing and the offset is never committed, it blocks the whole partition (a **poison pill**). So failures are handled in two steps:
 
-1. Consumer attempts to process a message
-2. On failure, retries N times (with backoff)
-3. After all retries exhausted, publishes the message to the DLQ topic
-4. Commits the offset and moves on — the partition is unblocked
-5. A separate process (or manual intervention) handles the DLQ
+1. **Retry** — retry in-process a few times with backoff for transient errors (network blip, downstream timeout). For longer delays, publish to a **retry topic** (e.g. `my-topic.retry`) consumed with a delay, so the main partition keeps moving.
+2. **DLQ** — once retries are exhausted (or the error is clearly permanent: bad schema, validation), publish to `my-topic.dlq`, commit the offset and move on.
 
 ```
-main-topic          →  consumer fails after 3 retries  →  main-topic.dlq
-                                                              ↑ parked here for later
+my-topic  →  fail  →  retry N times / my-topic.retry  →  still failing  →  my-topic.dlq
 ```
 
-### DLQ topic naming convention
-
-Typically suffixed on the original topic name:
-- `loyalty-outbox-events.points.points-state` → `loyalty-outbox-events.points.points-state.dlq`
-
-### What to do with DLQ messages
-
-- **Inspect** — understand why they failed (schema mismatch, downstream service down, bad data)
-- **Replay** — re-publish them to the original topic once the root cause is fixed
-- **Discard** — if the message is genuinely invalid and can never be processed
-- **Alert** — DLQ depth is a useful metric to monitor; growing DLQ = something is consistently broken
-
-### DLQ vs retries
-
-Retries and DLQs serve different failure modes:
-- **Retries** — handle transient failures (network blip, temporary unavailability). Should be short and bounded.
-- **DLQ** — handles persistent failures (bad message format, unrecoverable error). Prevents one bad message from blocking the stream indefinitely.
+DLQ messages are then inspected, **replayed** to the original topic once the root cause is fixed, or discarded. Alert on DLQ depth — a growing DLQ means something is consistently broken.
 
 ---
 
