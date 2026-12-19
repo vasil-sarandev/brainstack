@@ -1,6 +1,6 @@
 # Deploy to EKS
 
-#infrastructure
+#devops
 
 Run containers on **managed Kubernetes** (AWS EKS). Workloads are declared as Deployments, Services, Ingress, and optionally Helm releases — same model as any K8s cluster.
 
@@ -62,4 +62,4 @@ Or a shared Helm chart + per-service values files; CI iterates and runs `helm up
 
 Fewer moving parts on AWS-only stacks, no control plane or Helm to learn, Fargate without node management. Choose EKS when you need the K8s ecosystem (operators, portable manifests, existing team tooling).
 
-See [Deploy to ECS](ecs.md).
+See [Deploy to ECS](deploy-ecs.md).

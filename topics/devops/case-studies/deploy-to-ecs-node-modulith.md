@@ -1,6 +1,6 @@
 # Case study: Deploy node-modulith on AWS ECS
 
-#infrastructure #case-study
+#devops #case-study
 
 Reference project: one TypeScript repo, one Docker image, three processes (API + two Kafka consumers) — a [modular monolith](../deployment-architectures/modular-monolith.md). Pipeline shape: **GitHub Actions → ECR → ECS + MSK**.
 
@@ -141,7 +141,7 @@ OIDC role extended with the ECS permissions listed in the Overview. Full workflo
 **What to watch for this stack:**
 
 - **API** — ALB target health, 5xx rate, p95 latency, ECS `RunningTaskCount` vs desired
-- **Consumers** — consumer group **lag** per topic (`user-marketing-consent`, `product-restocked`); scale signals in [Autoscaling](../deployment-and-release-engineering/assets/autoscaling.md)
+- **Consumers** — consumer group **lag** per topic (`user-marketing-consent`, `product-restocked`); scale signals in [Autoscaling](../deployment-and-release-engineering/autoscaling.md)
 - **Deploys** — failed task launches, circuit breaker rollbacks
 
 CloudWatch is the straightforward starting point on ECS (logs + built-in metrics + alarms). Prometheus + Grafana add richer app/Kafka metrics and pair well with lag-based consumer autoscaling — common when outgrowing default dashboards, but on Fargate specifically needs ECS service discovery (no static task IPs to scrape) and an EFS mount (no persistent local disk) if self-hosted; Amazon Managed Prometheus + an ADOT collector sidesteps both at the cost of a separate bill. See [Backend — Observability](../../software-engineering/backend-software-engineering/backend-software-engineering.md#observability), [System Design — Monitoring](../../software-engineering/system-design/system-design.md#monitoring).

@@ -2,14 +2,16 @@
 
 #topic
 
+Building web services: HTTP, APIs, auth, security, and how servers talk to clients.
+
+Related: [Databases](../databases/databases.md) · [System Design](../system-design/system-design.md) (distributed systems, caching, messaging) · [Software Design and Architecture](../software-design-and-architecture/software-design-and-architecture.md) (OOP, architectural styles) · [DevOps](../../devops/devops.md) (CI/CD, containers, deployment)
+
 ---
 
 ## Resources
 
 - **Deep Dives**
-  - [Authentication](assets/authentication.md)
-  - [Database Normalization](assets/database-normalization.md)
-  - [Scaling Databases](assets/scaling-databases.md)
+  - [Authentication](authentication.md)
 
 ---
 
@@ -37,133 +39,6 @@ The Internet is a global network that uses TCP/IP protocols for communication.
 
 ---
 
-## Databases
-
-### Relational Databases
-
-Organize data in structured tables with schemas (defined columns and data types), using **Primary keys and Constraints** for integrity, and **Foreign Keys** to define relationships.
-
-#### Transactions
-
-A **transaction** is a group of operations that execute as a single unit. Follows the **ACID** model.
-
-#### ACID Model
-
-| Property        | Description                                    |
-| --------------- | ---------------------------------------------- |
-| **Atomicity**   | The transaction is all-or-nothing.             |
-| **Consistency** | Database remains valid before and after.       |
-| **Isolation**   | Transactions don't interfere with each other.  |
-| **Durability**  | Committed changes persist even after failures. |
-
-#### Database Normalization
-
-Improves integrity and reduces redundancy:
-
-- **1NF:** Atomic values, unique rows
-- **2NF:** No partial dependencies
-- **3NF:** No transitive dependencies
-- **4NF+:** Advanced refinements
-
-#### Data Access & Performance
-
-- **Locking** – Prevents concurrent modifications to the same data.
-- **Indexes** – Indexes improve lookup speed by avoiding full-table scans, but slow down writes because indexes must also be updated.
-- **Stored Procedures** – Reusable SQL blocks with optional inputs/outputs.
-
-#### Optimistic vs Pessimistic Locking
-
-Two strategies for handling concurrent updates to the same row (e.g. two requests decrementing the same stock count).
-
-- **Pessimistic** — lock the row up front so nobody else can change it until the transaction ends (`SELECT ... FOR UPDATE`). Safe, but other writers block and wait, and deadlocks are possible. Good for **high contention** or when a conflict is expensive (payments, inventory).
-- **Optimistic** — don't lock; add a `version` column and check it on write. If someone else updated the row first, 0 rows are affected and the app retries or returns a conflict (e.g. HTTP 409). No blocking, but retries under contention. Good for **low contention**, read-heavy workloads (most CRUD).
-
-```sql
--- pessimistic
-BEGIN;
-SELECT * FROM products WHERE id = 1 FOR UPDATE;   -- row locked until COMMIT
-UPDATE products SET stock = stock - 1 WHERE id = 1;
-COMMIT;
-
--- optimistic
-UPDATE products SET stock = 9, version = 4
-WHERE id = 1 AND version = 3;                      -- 0 rows updated = conflict, retry
-```
-
-ORMs support both: e.g. `@Version` in Hibernate/JPA and `@VersionColumn` in TypeORM for optimistic, `lock: { mode: "pessimistic_write" }` in TypeORM for pessimistic.
-
-#### Connection Pools
-
-Apps keep a pool of open DB connections and reuse them instead of opening one per query (e.g. _HikariCP_ in Java, _pg.Pool_ in Node, _r2dbc-pool_ for reactive apps).
-
-- The DB has a hard `max_connections` limit shared by every app instance: total ≈ instances × pool size.
-- Idle connections still count against the limit, so size pools to real concurrency (HikariCP keeps 10 open per instance by default).
-
-### Scaling Databases
-
-- **Vertical Scaling** - Adding more resources (CPU, RAM, etc.) to a single server to handle increased load.
-- **Horizontal Scaling** - Adding more servers to handle the load. This can be done through:
-  - **Sharding**: A method where a database is split into smaller, more manageable parts (shards), which are distributed across multiple servers, enhancing search efficiency and overall performance.
-  - **Read Replicas**: A form of horizontal scaling where copies of a primary database are made. These replicas handle read traffic, distributing the load, and increasing the system’s capacity to handle read requests.
-- **Database Federation** - Treating multiple databases (possibly with different engines too) as a single database.
-- **Database Partitioning** - Divides data within a single database.
-
-### CAP Theorem
-
-> In distributed systems, you can only guarantee **two** of the three:
-
-| Property                | Meaning                                             |
-| ----------------------- | --------------------------------------------------- |
-| **Consistency**         | All nodes see the same data.                        |
-| **Availability**        | Every request gets a (non-error) response.          |
-| **Partition Tolerance** | System continues to work during network partitions. |
-
-### NoSQL Databases
-
-NoSQL databases are a category of database management systems designed for handling unstructured, semi-structured, or rapidly changing data.
-
-- **Features**
-  - **Flexible schemas** (good for fast-evolving applications)
-  - **Horizontal scalability** (better for large-scale systems)
-  - Optimized for **read/write performance** and **availability**
-  - Often support **eventual consistency** over strong consistency
-- **Types of NoSQL databases**
-  - **Key-Value stores** - A key-value store generally allows for `O(1)` reads and writes and is often backed by memory or SSD; e.g: _Redis_, _DynamoDB_
-  - **Document databases** - Instead of storing data in fixed rows and columns, the data is stored in documents. e.g: _MongoDB_, _CouchDB_
-  - **Wide-column**: each row can have a different set of columns. e.g _Apache Cassandra_
-  - **Graph**: used for data with complex relationships - like Social Media. e.g _Neo4j_, _ArangoDB_
-
-#### BASE Model (for NoSQL/Distributed DBs)
-
-| Property                 | Description                                                  |
-| ------------------------ | ------------------------------------------------------------ |
-| **Basically Available**  | System always responds (even if data is stale).              |
-| **Soft State**           | State can change over time, even without new input.          |
-| **Eventual Consistency** | System becomes consistent _eventually_, but not immediately. |
-
-### How to choose whether to use SQL or NoSQL database:
-
-- **SQL database**
-  - The application needs **reliable transactions** (e.g. banking, e-commerce checkout)
-  - Relationships between entities are complex (foreign keys, joins)
-  - There's a need for strict data validation and integrity
-- **NoSQL database**
-  - Schema is dynamic or **changes frequently**
-  - **Speed and availability are prioritized over consistency**
-  - Relationships between data are simple or irrelevant
-  - You need to handle **big data / high-throughput workloads**
-  - You need to scale horizontally (which is native to MongoDB for example)
-
-### ORM (Object-Relational Mapping)
-
-Maps DB tables to classes (e.g., Sequelize, Hibernate, TypeORM) for easier data manipulation.
-
-### Migrations
-
-Version-controlled schema changes using tools like TypeORM, Flyway, or Liquibase.
-
----
-
 ## APIs
 
 APIs allow software components to communicate:
@@ -186,24 +61,6 @@ APIs allow software components to communicate:
 - **Basic Authentication** - Simple HTTP authentication scheme built into the HTTP protocol. It works by sending a user’s credentials (username and password) encoded in base64 format within the HTTP header.
 - **Token-based authentication** - Token-based authentication is a protocol which allows users to verify their identity, and in return receive a unique access token. JWT is the most popular implementation of token-based authentication nowadays.
 - **Cookies / Session-based Authentication** - Server-managed authentication. When a user logs in, the server creates a session and sends a unique identifier (session ID) to the client as a cookie. This cookie is then sent with every subsequent request, allowing the server to identify and authenticate the user.
-
----
-
-## Distributed Systems
-
-[System Design Topic - Distributed Systems](../system-design/system-design.md#Distributed%20Systems)
-
----
-
-## Architectural Styles
-
-[Software Design and Architecture Topic - Architectural Styles](../software-design-and-architecture/software-design-and-architecture.md#Architectural%20Styles)
-
----
-
-## Object-Oriented Programming
-
-[Software Design and Architecture Topic - OOP](../software-design-and-architecture/software-design-and-architecture.md#Object-Oriented%20Programming)
 
 ---
 
@@ -239,26 +96,13 @@ Messages are signed using the **private key**, and authenticity can be verified 
 
 ---
 
-## Caching
+## Testing
 
-[System Design Topic - Caching](../system-design/system-design.md#Caching)
+- **Unit:** one function/class in isolation, dependencies mocked
+- **Integration:** several components together (e.g. service + real DB)
+- **Functional / end-to-end:** the system through its public interface
 
----
-
-## CI/CD & Testing
-
-Automates build and deployment:
-
-- **CI/CD:** Automated testing, builds, deployment — see [Deployment & Release Engineering](../../infrastructure/deployment-and-release-engineering/deployment-and-release-engineering.md)
-- **Tests:** Unit, Integration, Functional
-
----
-
-## Containers & Virtualization
-
-- **Virtualization:** Creates separate virtual machines (VMs), each with its own operating system, running on a hypervisor. This provides strong isolation but consumes more resources.
-- **Containers (Docker):** Uses a shared operating system kernel to create isolated environments (containers) for applications. Containers are lighter, start faster, and use fewer resources than VMs. They’re ideal for microservices architectures and rapid deployment.
-- **Orchestration (Kubernetes):** Manages containerized applications.
+Running them in a pipeline: [Deployment & Release Engineering](../../devops/deployment-and-release-engineering/deployment-and-release-engineering.md)
 
 ---
 

@@ -44,7 +44,7 @@ Prometheus is an open-source **metrics collection and alerting** system built fo
 | Query language | Metric Math / Logs Insights | PromQL |
 | Cost model | Pay per metric/alarm/dashboard | Self-hosted: infra cost. Managed (AMP): pay per sample |
 
-CloudWatch is the zero-setup default on AWS. Prometheus + Grafana earn their keep once you need richer custom application metrics, Kafka consumer lag as a first-class scaling signal, or a single dashboarding tool across mixed infrastructure. See the trade-off discussion in [Observability — deploy-to-ecs-node-modulith case study](../../topics/infrastructure/case-studies/deploy-to-ecs-node-modulith.md#observability).
+CloudWatch is the zero-setup default on AWS. Prometheus + Grafana earn their keep once you need richer custom application metrics, Kafka consumer lag as a first-class scaling signal, or a single dashboarding tool across mixed infrastructure. See the trade-off discussion in [Observability — deploy-to-ecs-node-modulith case study](../../topics/devops/case-studies/deploy-to-ecs-node-modulith.md#observability).
 
 ---
 

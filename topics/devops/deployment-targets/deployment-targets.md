@@ -1,21 +1,21 @@
 # Deployment targets
 
-#infrastructure
+#devops
 
-**Where** production workloads run — the compute or hosting layer you deploy _to_. Distinct from [rollout strategies](../deployment-and-release-engineering/assets/deployment-strategies.md) (rolling, blue/green, canary), which describe _how_ a new version replaces the old one on any target.
+**Where** production workloads run — the compute or hosting layer you deploy _to_. Distinct from [rollout strategies](../deployment-and-release-engineering/deployment-strategies.md) (rolling, blue/green, canary), which describe _how_ a new version replaces the old one on any target.
 
 All paths follow the same pipeline: **CI builds once → artifact stored → runtime pulls and runs it**. Only the artifact type and orchestrator change.
 
-Parent hub: [Infrastructure](../infrastructure.md).
+Parent hub: [DevOps](../devops.md).
 
 ---
 
 ## Guides
 
-- [Deploy to EC2](ec2.md) — JARs, binaries, systemd, CodeDeploy, ASG + ALB, **or Docker via SSM Run Command**
-- [Deploy to ECS](ecs.md) — Docker on Fargate, ECR, task definitions, services
-- [Deploy to EKS](eks.md) — Kubernetes Deployments, Helm, GitOps
-- [Deploy static SPA to S3](s3-static-spa.md) — frontend build → S3 + CloudFront
+- [Deploy to EC2](deploy-ec2.md) — JARs, binaries, systemd, CodeDeploy, ASG + ALB, **or Docker via SSM Run Command**
+- [Deploy to ECS](deploy-ecs.md) — Docker on Fargate, ECR, task definitions, services
+- [Deploy to EKS](deploy-eks.md) — Kubernetes Deployments, Helm, GitOps
+- [Deploy static SPA to S3](deploy-s3-static-spa.md) — frontend build → S3 + CloudFront
 
 ---
 
@@ -45,12 +45,12 @@ Service reference (IAM, networking, scaling): [Amazon Web Services](../../../tec
 
 | Situation                                                                         | Lean toward                                                                    |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Spring Boot JAR, no containers yet                                                | [EC2](ec2.md) (+ ASG + ALB) or containerize later                              |
-| Node/Go API in Docker, AWS-native ops                                             | [ECS](ecs.md) Fargate                                                          |
-| Docker app, want full VM control, single instance is fine, no orchestrator needed | [EC2](ec2.md) + Docker via SSM Run Command                                     |
-| Team standard is Helm + K8s operators                                             | [EKS](eks.md)                                                                  |
-| React/Vite SPA, API elsewhere                                                     | [S3 static SPA](s3-static-spa.md)                                              |
-| One image, API + workers ([modular monolith](../deployment-architectures/modular-monolith.md)) | [ECS](ecs.md) or [EKS](eks.md) — multiple services/Deployments, same image tag |
+| Spring Boot JAR, no containers yet                                                | [EC2](deploy-ec2.md) (+ ASG + ALB) or containerize later                              |
+| Node/Go API in Docker, AWS-native ops                                             | [ECS](deploy-ecs.md) Fargate                                                          |
+| Docker app, want full VM control, single instance is fine, no orchestrator needed | [EC2](deploy-ec2.md) + Docker via SSM Run Command                                     |
+| Team standard is Helm + K8s operators                                             | [EKS](deploy-eks.md)                                                                  |
+| React/Vite SPA, API elsewhere                                                     | [S3 static SPA](deploy-s3-static-spa.md)                                              |
+| One image, API + workers ([modular monolith](../deployment-architectures/modular-monolith.md)) | [ECS](deploy-ecs.md) or [EKS](deploy-eks.md) — multiple services/Deployments, same image tag |
 
 Case Studies:
 

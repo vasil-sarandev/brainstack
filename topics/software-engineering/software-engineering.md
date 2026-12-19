@@ -2,7 +2,7 @@
 
 #topic
 
-Fundamentals, design patterns, system design, and backend engineering — the core of building reliable applications.
+Fundamentals, design patterns, system design, backend engineering, and databases — the core of building reliable applications.
 
 ---
 ## Notes
@@ -10,12 +10,13 @@ Fundamentals, design patterns, system design, and backend engineering — the co
 - [Computer Science](computer-science/computer-science.md) — data structures, algorithms, complexity
 - [Software Design and Architecture](software-design-and-architecture/software-design-and-architecture.md) — patterns, paradigms, architectural styles
 - [System Design](system-design/system-design.md) — scaling, trade-offs, case studies
-- [Backend Software Engineering](backend-software-engineering/backend-software-engineering.md) — APIs, databases, auth, caching, distributed systems
+- [Backend Software Engineering](backend-software-engineering/backend-software-engineering.md) — HTTP, APIs, auth, web security, real-time
+- [Databases](databases/databases.md) — relational vs NoSQL, transactions, locking, scaling
 
 ---
 ## Related
 
-- [Infrastructure](../infrastructure/infrastructure.md) — deploy and run what you design here
+- [DevOps](../devops/devops.md) — deploy and run what you design here
 - [Technologies](../../technologies/technologies.md) — frameworks and tools referenced throughout
 
 ---

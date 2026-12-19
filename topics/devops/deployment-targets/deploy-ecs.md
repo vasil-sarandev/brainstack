@@ -1,6 +1,6 @@
 # Deploy to ECS
 
-#infrastructure
+#devops
 
 AWS-native **container** orchestration: task definitions, services, Fargate. Typical path for Dockerized APIs and workers when you do not want to operate Kubernetes.
 
@@ -58,4 +58,4 @@ See [deploy-to-ecs-node-modulith](../case-studies/deploy-to-ecs-node-modulith.md
 | AWS APIs, Fargate-first   | Kubernetes manifests / Helm    |
 | Less operational surface  | Portable K8s ecosystem         |
 
-Same Docker image and ECR push; different deploy config format. See [Deploy to EKS](eks.md).
+Same Docker image and ECR push; different deploy config format. See [Deploy to EKS](deploy-eks.md).

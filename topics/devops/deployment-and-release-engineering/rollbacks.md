@@ -1,10 +1,10 @@
 # Rollbacks
 
-#infrastructure
+#devops
 
 Getting production back to a **known good state** after a bad deploy or incident. Speed matters — the longer bad code runs, the worse the blast radius.
 
-Parent: [Deployment & Release Engineering](../deployment-and-release-engineering.md)
+Parent: [Deployment & Release Engineering](deployment-and-release-engineering.md)
 
 ---
 ## Two kinds of "rollback"
@@ -19,7 +19,7 @@ Use [feature flags](feature-flags.md) for the first; deployment rollback for the
 ---
 ## Container rollback (ECS / EKS)
 
-Images in [ECR](../../../../technologies/aws/services/ecr.md) are **immutable by tag**. Keep previous tags — never overwrite `latest` in prod.
+Images in [ECR](../../../technologies/aws/services/ecr.md) are **immutable by tag**. Keep previous tags — never overwrite `latest` in prod.
 
 **ECS:**
 
@@ -92,14 +92,14 @@ Built into the pipeline from day one:
 - **Flags for risky features** — behaviour rollback without redeploy
 - **Backward-compatible migrations** — expand/contract, no big-bang schema changes with code deploy
 
-See [node-modulith case study](../../case-studies/deploy-to-ecs-node-modulith.md) for ECS + ECR CI setup.
+See [node-modulith case study](../case-studies/deploy-to-ecs-node-modulith.md) for ECS + ECR CI setup.
 
 ---
 ## Related
 
 - [Deployment Strategies](deployment-strategies.md) — blue/green enables instant traffic flip back
 - [Feature Flags](feature-flags.md)
-- [GitHub Actions](../../../../technologies/github-actions/github-actions.md) — CI that tags builds
-- [ECS](../../deployment-targets/ecs.md)
+- [GitHub Actions](../../../technologies/github-actions/github-actions.md) — CI that tags builds
+- [ECS](../deployment-targets/deploy-ecs.md)
 
 ---

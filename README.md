@@ -16,15 +16,17 @@ Built for [Obsidian](https://obsidian.md/). Clone and open as a vault for wikili
 
 **Topics** splits into two peer areas:
 
-- **Software Engineering**: theory, design, backend craft
-- **Infrastructure**: deploy, release, cloud hands-on
+- **Software Engineering**: theory, design, backend craft, databases
+- **DevOps**: build, deploy, release, cloud hands-on
 
 ---
 ## Conventions
 
 - **Hub notes** — each folder has an entry-point note (`topics.md`, `computer-science/computer-science.md`, etc.)
-- **Sub-topic folders** — each note gets its own folder with the hub note + optional `assets/` (topics, technologies, and languages)
-- **Tags** — `#topic`, `#infrastructure`, `#technology` for graph filtering
+- **Sub-topic folders** — each note gets its own folder with the hub note; deep dives sit next to it, and `case-studies/` or `hands-on/` hold worked examples
+- **`assets/`** — images only (`assets/images/`), never notes
+- **Unique filenames** — no two notes share a name, so Obsidian short links stay unambiguous (e.g. `deploy-ec2.md` vs `technologies/aws/services/ec2.md`)
+- **Tags** — `#topic`, `#devops`, `#technology` for graph filtering
 - **Wikilinks** — Obsidian resolves short names; full paths work on GitHub
 
 ---

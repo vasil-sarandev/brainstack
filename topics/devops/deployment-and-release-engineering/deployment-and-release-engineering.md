@@ -1,6 +1,6 @@
 # Deployment & Release Engineering
 
-#infrastructure
+#devops
 
 How software is **built once**, **shipped** as an immutable artifact, and **run** in production — plus strategies for releasing safely and recovering when things go wrong.
 
@@ -10,9 +10,9 @@ Concept notes live here; tool-specific details stay under [technologies](../../.
 ## Resources
 
 - **Deep Dives**
-	- [Deployment Strategies](assets/deployment-strategies.md)
-	- [Autoscaling](assets/autoscaling.md)
-	- [Traffic Routing & Service Discovery](assets/traffic-routing-and-service-discovery.md)
-	- [Feature Flags](assets/feature-flags.md)
-	- [Rollbacks](assets/rollbacks.md)
+	- [Deployment Strategies](deployment-strategies.md)
+	- [Autoscaling](autoscaling.md)
+	- [Traffic Routing & Service Discovery](traffic-routing-and-service-discovery.md)
+	- [Feature Flags](feature-flags.md)
+	- [Rollbacks](rollbacks.md)
 

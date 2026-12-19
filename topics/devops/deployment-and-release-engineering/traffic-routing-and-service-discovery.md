@@ -1,10 +1,10 @@
 # Traffic Routing & Service Discovery
 
-#infrastructure
+#devops
 
 How external traffic finds **which specific instance** of a workload to hit, and how that answer stays correct as instances start, stop, and move. Distinct from [autoscaling](autoscaling.md), which changes **how many copies** exist; this is about **routing to whichever copies currently exist and are healthy**.
 
-Parent: [Deployment & Release Engineering](../deployment-and-release-engineering.md). Service deep dives: [ALB & Target Groups](../../../../technologies/aws/services/alb.md), [ECS](../../../../technologies/aws/services/ecs.md), [Kubernetes](../../../../technologies/kubernetes/kubernetes.md).
+Parent: [Deployment & Release Engineering](deployment-and-release-engineering.md). Service deep dives: [ALB & Target Groups](../../../technologies/aws/services/alb.md), [ECS](../../../technologies/aws/services/ecs.md), [Kubernetes](../../../technologies/kubernetes/kubernetes.md).
 
 ---
 
@@ -30,7 +30,7 @@ Client → [stable entry point] → [membership registry] → actual instance
 - **Routing vs load balancing are different jobs**: routing (which target group) happens via listener rules (path/host-based, e.g. `/api/v1/*` → group A, `/api/v2/*` → group B); load balancing (which specific target within that group) happens after, round-robin/least-outstanding-requests across whatever's currently healthy.
 - **Deregistration delay** (default 300s) — an old target isn't considered fully gone until this drains, which is usually why a deployment looks "done" in the console well before it's officially "stable."
 
-Full detail: [ALB & Target Groups](../../../../technologies/aws/services/alb.md).
+Full detail: [ALB & Target Groups](../../../technologies/aws/services/alb.md).
 
 ---
 

@@ -1,6 +1,6 @@
 # Deploy to EC2
 
-#infrastructure
+#devops
 
 Run workloads on a **VM you manage directly** — compiled binaries, JARs, interpreted apps under systemd, or Docker containers. The artifact type doesn't dictate this target; what does is wanting full control over the host instead of handing placement/restarts/scaling to an orchestrator (ECS/EKS) or a PaaS.
 
@@ -80,6 +80,6 @@ Docker on EC2, via SSM (see [SSM — Run Command for a CI/CD deploy](../../../te
 
 | Need                                                 | Consider                               |
 | ---------------------------------------------------- | -------------------------------------- |
-| Multiple processes from one image, independent scale | [ECS](ecs.md) or [EKS](eks.md)         |
-| Static frontend only                                 | [S3 static SPA](s3-static-spa.md)      |
+| Multiple processes from one image, independent scale | [ECS](deploy-ecs.md) or [EKS](deploy-eks.md)         |
+| Static frontend only                                 | [S3 static SPA](deploy-s3-static-spa.md)      |
 | Managed container scheduling                         | ECS / EKS instead of DIY Docker on EC2 |

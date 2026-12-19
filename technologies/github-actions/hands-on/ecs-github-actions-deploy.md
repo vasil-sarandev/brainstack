@@ -6,7 +6,7 @@ Hands-on walkthrough for the natural follow-up to [ECR push via GitHub Actions](
 
 Part of: [GitHub Actions](../github-actions.md). AWS background: [ECS](../../aws/services/ecs.md), [ECR](../../aws/services/ecr.md), [IAM](../../aws/services/iam.md).
 
-Reference implementation: [node-modulith](https://github.com/vasil-sarandev/node-modulith) — workflow [`.github/workflows/ci-cd.yml`](https://github.com/vasil-sarandev/node-modulith/blob/main/.github/workflows/ci-cd.yml), app deployment notes in [`docs/deployment.md`](https://github.com/vasil-sarandev/node-modulith/blob/main/docs/deployment.md). Full manual build-out of the underlying infra (VPC/SGs/MSK/ECS/ALB) documented in the [ECS + MSK case study](../../../topics/infrastructure/case-studies/deploy-to-ecs-node-modulith.md) — this page is specifically the CI/CD layer on top of that.
+Reference implementation: [node-modulith](https://github.com/vasil-sarandev/node-modulith) — workflow [`.github/workflows/ci-cd.yml`](https://github.com/vasil-sarandev/node-modulith/blob/main/.github/workflows/ci-cd.yml), app deployment notes in [`docs/deployment.md`](https://github.com/vasil-sarandev/node-modulith/blob/main/docs/deployment.md). Full manual build-out of the underlying infra (VPC/SGs/MSK/ECS/ALB) documented in the [ECS + MSK case study](../../../topics/devops/case-studies/deploy-to-ecs-node-modulith.md) — this page is specifically the CI/CD layer on top of that.
 
 ---
 
@@ -40,7 +40,7 @@ merge to main
                  waits for service stability before the job reports done
 ```
 
-Each ECS service gets its own independent rolling deployment off the same image — a broken deploy on one consumer doesn't block the API or the other consumer. This assumes the ECS cluster, task definitions, and services already exist (see the [case study](../../../topics/infrastructure/case-studies/deploy-to-ecs-node-modulith.md) for standing those up by hand) — this workflow only ever registers *new revisions* of task definitions that already exist, it doesn't create infrastructure from scratch.
+Each ECS service gets its own independent rolling deployment off the same image — a broken deploy on one consumer doesn't block the API or the other consumer. This assumes the ECS cluster, task definitions, and services already exist (see the [case study](../../../topics/devops/case-studies/deploy-to-ecs-node-modulith.md) for standing those up by hand) — this workflow only ever registers *new revisions* of task definitions that already exist, it doesn't create infrastructure from scratch.
 
 ---
 

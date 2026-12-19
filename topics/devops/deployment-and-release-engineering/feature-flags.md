@@ -1,10 +1,10 @@
 # Feature Flags
 
-#infrastructure
+#devops
 
 A **feature flag** (feature toggle) decouples **deploying code** from **exposing behaviour** to users. Code ships to production disabled; you enable it when ready — without a second deploy.
 
-Parent: [Deployment & Release Engineering](../deployment-and-release-engineering.md)
+Parent: [Deployment & Release Engineering](deployment-and-release-engineering.md)
 
 ---
 ## Why use them

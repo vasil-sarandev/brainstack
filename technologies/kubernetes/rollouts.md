@@ -2,7 +2,7 @@
 
 #technology
 
-How a Deployment replaces old pods with new ones, and the settings that control it. Strategy concepts (rolling, blue/green, canary): [Deployment Strategies](../../topics/infrastructure/deployment-and-release-engineering/assets/deployment-strategies.md).
+How a Deployment replaces old pods with new ones, and the settings that control it. Strategy concepts (rolling, blue/green, canary): [Deployment Strategies](../../topics/devops/deployment-and-release-engineering/deployment-strategies.md).
 
 Parent: [Kubernetes](kubernetes.md). Related: [Workloads](workloads.md).
 
@@ -78,7 +78,7 @@ kubectl rollout pause deployment/my-api
 kubectl rollout resume deployment/my-api
 ```
 
-With GitOps, roll back in git — see [ArgoCD — Rollbacks](argocd.md#rollbacks). General: [Rollbacks](../../topics/infrastructure/deployment-and-release-engineering/assets/rollbacks.md).
+With GitOps, roll back in git — see [ArgoCD — Rollbacks](argocd.md#rollbacks). General: [Rollbacks](../../topics/devops/deployment-and-release-engineering/rollbacks.md).
 
 ---
 

@@ -1,6 +1,6 @@
 # Microservices
 
-#infrastructure
+#devops
 
 **One service per business capability, each with its own image, deployment and (ideally) data.** Services talk over the network — HTTP/gRPC for requests, a message broker for events — and are built, released and scaled independently.
 
@@ -35,7 +35,7 @@ flowchart LR
 | **Data ownership**        | Each service owns its data; others go through its API or events                                   | Shared DB tables recouple services                                                                      |
 | **Communication**         | Sync (HTTP/gRPC) vs async (events)                                                                | [System Design — Communication](../../software-engineering/system-design/system-design.md#communication), [Messaging](../../software-engineering/system-design/system-design.md#messaging) |
 | **Distributed transactions** | No cross-service ACID — use sagas, outbox, idempotent consumers                               | [System Design — Distributed Transactions](../../software-engineering/system-design/system-design.md#distributed-transactions), [Idempotent Operations](../../software-engineering/system-design/system-design.md#idempotent-operations) |
-| **Service discovery**     | Services find each other by name, not IP                                                          | [Traffic Routing & Service Discovery](../deployment-and-release-engineering/assets/traffic-routing-and-service-discovery.md), [Service Discovery and Service Mesh](../../software-engineering/system-design/system-design.md#service-discovery-and-service-mesh) |
+| **Service discovery**     | Services find each other by name, not IP                                                          | [Traffic Routing & Service Discovery](../deployment-and-release-engineering/traffic-routing-and-service-discovery.md), [Service Discovery and Service Mesh](../../software-engineering/system-design/system-design.md#service-discovery-and-service-mesh) |
 | **Edge**                  | One entry point routing to services, auth, rate limiting                                          | [API Gateway](../../software-engineering/system-design/system-design.md#api-gateway)                     |
 | **Observability**         | A request spans many services                                                                     | Correlation IDs + distributed tracing; [Monitoring](../../software-engineering/system-design/system-design.md#monitoring) |
 
@@ -45,8 +45,8 @@ flowchart LR
 - **Each service deploys like a monolith** — with separate repos, every service has its own pipeline, image and deployment, just like a [monolith](monolith.md). The hard parts are between services (contracts, data, observability), not the deploy itself.
 - **Monorepo** — one pipeline that builds and deploys only the affected services (Turborepo / path filters in CI).
 - **Independent versions** — services run different versions side by side, so API and event contracts must stay backward-compatible.
-- **Per-service scaling** — HTTP services on RPS/CPU, consumers on lag (≤ partition count) ([Autoscaling](../deployment-and-release-engineering/assets/autoscaling.md)).
-- **Target** — usually [ECS](../deployment-targets/ecs.md) or [EKS](../deployment-targets/eks.md), one service / Deployment per microservice.
+- **Per-service scaling** — HTTP services on RPS/CPU, consumers on lag (≤ partition count) ([Autoscaling](../deployment-and-release-engineering/autoscaling.md)).
+- **Target** — usually [ECS](../deployment-targets/deploy-ecs.md) or [EKS](../deployment-targets/deploy-eks.md), one service / Deployment per microservice.
 - **Shared infra in production** — broker, cache and databases move to managed services (MSK, ElastiCache, Atlas/DocumentDB).
 
 ---

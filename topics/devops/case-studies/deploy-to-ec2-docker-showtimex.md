@@ -1,6 +1,6 @@
 # Case study: Deploy showtimex to EC2 with Docker
 
-#infrastructure #case-study
+#devops #case-study
 
 Reference project: one TypeScript/Express API, one Docker image, one EC2 instance, RDS Postgres — a [monolith](../deployment-architectures/monolith.md). Pipeline shape: **GitHub Actions → ECR → SSM Run Command → EC2 (Docker) → RDS**. No ECS, no NAT Gateway.
 

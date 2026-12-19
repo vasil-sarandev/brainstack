@@ -14,10 +14,10 @@ Fundamentals, design, and backend craft — interview material and day-to-day ar
 → [Software Engineering](software-engineering/software-engineering.md)
 
 ---
-## Infrastructure
+## DevOps
 
 How code gets built, shipped, and run in production — deployment targets, release engineering, and case studies.
 
-→ [Infrastructure](infrastructure/infrastructure.md)
+→ [DevOps](devops/devops.md)
 
 ---

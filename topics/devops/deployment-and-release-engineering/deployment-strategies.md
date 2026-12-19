@@ -1,10 +1,10 @@
 # Deployment Strategies
 
-#infrastructure
+#devops
 
 Ways to get a new version running in production **without taking everything down at once**. Applies whether you ship a Docker image or a traditional artifact.
 
-Parent: [Deployment & Release Engineering](../deployment-and-release-engineering.md)
+Parent: [Deployment & Release Engineering](deployment-and-release-engineering.md)
 
 ---
 ## Build once, deploy many
@@ -18,7 +18,7 @@ Before strategy details — the unit you deploy is always a **built artifact**:
 | **Stored in** | ECR | S3, Artifactory |
 | **Deployed by** | Update task definition / Deployment → new tag | Copy file + restart process |
 
-Same pipeline shape; different packaging. See [Docker — Local vs Production](../../../../technologies/docker/docker.md#local-vs-production).
+Same pipeline shape; different packaging. See [Docker — Local vs Production](../../../technologies/docker/docker.md#local-vs-production).
 
 ---
 ## Rolling deployment

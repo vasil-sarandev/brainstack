@@ -1,8 +1,8 @@
 # Deploy static SPA to S3
 
-#infrastructure
+#devops
 
-Host a **frontend single-page app** (React, Vue, Vite, Next.js static export) as static files — no server process. API runs elsewhere ([ECS](ecs.md), [EC2](ec2.md), etc.).
+Host a **frontend single-page app** (React, Vue, Vite, Next.js static export) as static files — no server process. API runs elsewhere ([ECS](deploy-ecs.md), [EC2](deploy-ec2.md), etc.).
 
 Parent: [Deployment targets](deployment-targets.md).
 
