@@ -11,8 +11,8 @@ Engine-specific detail lives under [Technologies](../../../technologies/technolo
 ## Resources
 
 - **Deep Dives**
-  - [Database Normalization](database-normalization.md)
-  - [Scaling Databases](scaling-databases.md) — indexes, caching, read replicas, sharding
+  - [Database Normalization](deep-dives/database-normalization.md)
+  - [Scaling Databases](deep-dives/scaling-databases.md) — indexes, caching, read replicas, sharding
 
 - **Related**
   - [SQL](../../../languages/structured-query-language/structured-query-language.md) — query language cheatsheet
@@ -40,7 +40,7 @@ A **transaction** is a group of operations that execute as a single unit. Follow
 
 ### Database Normalization
 
-Deep dive with examples: [Database Normalization](database-normalization.md).
+Deep dive with examples: [Database Normalization](deep-dives/database-normalization.md).
 
 Improves integrity and reduces redundancy:
 
@@ -85,7 +85,7 @@ Apps keep a pool of open DB connections and reuse them instead of opening one pe
 
 ## Scaling Databases
 
-Deep dive: [Scaling Databases](scaling-databases.md). Replication and fail-over patterns: [System Design — Availability Patterns](../system-design/system-design.md#Availability%20Patterns).
+Deep dive: [Scaling Databases](deep-dives/scaling-databases.md). Replication and fail-over patterns: [System Design — Availability Patterns](../system-design/system-design.md#Availability%20Patterns).
 
 - **Vertical Scaling** - Adding more resources (CPU, RAM, etc.) to a single server to handle increased load.
 - **Horizontal Scaling** - Adding more servers to handle the load. This can be done through:

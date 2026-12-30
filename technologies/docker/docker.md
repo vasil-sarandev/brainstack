@@ -1,5 +1,7 @@
 # Docker
 
+#technology
+
 Docker enables you to package and run an application in a **container** — a lightweight, portable, and isolated environment. Containers ensure consistency across environments: local dev, CI/CD pipelines, cloud, or production.
 
 ---

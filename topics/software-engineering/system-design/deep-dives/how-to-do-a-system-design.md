@@ -1,8 +1,10 @@
 # How to do a System Design of a Software Application
 
+#deep-dive
+
 Generally, all System Designs follow the same strategy.
 
-![system-design-plan](assets/images/system-design-plan.png)
+![system-design-plan](../assets/images/system-design-plan.png)
 
 ---
 ## Requirements

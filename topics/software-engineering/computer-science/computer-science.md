@@ -6,11 +6,11 @@
 ## Resources
 
 - **Deep Dives**
-	- [Trees](trees.md)
-	- [Tree Algorithms](tree-algorithms.md)
-	- [Graphs](graphs.md)
-	- [Graph Algorithms](graph-algorithms.md)
-	- [Sorting Algorithms](sorting-algorithms.md)
+	- [Trees](deep-dives/trees.md)
+	- [Tree Algorithms](deep-dives/tree-algorithms.md)
+	- [Graphs](deep-dives/graphs.md)
+	- [Graph Algorithms](deep-dives/graph-algorithms.md)
+	- [Sorting Algorithms](deep-dives/sorting-algorithms.md)
 
 - **Other Resources** 
 	- [Computer Science Roadmap - roadmap.sh](https://roadmap.sh/computer-science) 
@@ -221,6 +221,8 @@ const postOrder = (node) => {
 | Algorithm     | Time Complexity | Description                                |
 | ------------- | --------------- | ------------------------------------------ |
 | Binary Search | O(log n)        | Halves the search space (on sorted arrays) |
+
+![binary-search](assets/images/tree-algorithms/binary-search.png)
 
 ### Cache Eviction Policies
 

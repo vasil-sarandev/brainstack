@@ -2,7 +2,7 @@
 
 Personal notes on software engineering - concepts, tools, and hands-on learning paths.
 
-Built for [Obsidian](https://obsidian.md/). Clone and open as a vault for wikilinks and graph navigation.
+Built for [Obsidian](https://obsidian.md/). Clone and open as a vault for link and graph navigation.
 
 ---
 ## Start here
@@ -12,7 +12,7 @@ Built for [Obsidian](https://obsidian.md/). Clone and open as a vault for wikili
 | **Topics**        | [Topics](topics/topics.md)                   | Timeless concepts - design, build, ship |
 | **Languages**     | [Languages](languages/languages.md)          | Language-specific notes                 |
 | **Technologies**  | [Technologies](technologies/technologies.md) | Tool and framework reference            |
-| **Miscellaneous** | [Books](miscellaneous/Books.md)              | Reading lists and other odds and ends   |
+| **Miscellaneous** | [Miscellaneous](miscellaneous/miscellaneous.md) | Reading lists and other odds and ends   |
 
 **Topics** splits into two peer areas:
 
@@ -23,11 +23,11 @@ Built for [Obsidian](https://obsidian.md/). Clone and open as a vault for wikili
 ## Conventions
 
 - **Hub notes** — each folder has an entry-point note (`topics.md`, `computer-science/computer-science.md`, etc.)
-- **Sub-topic folders** — each note gets its own folder with the hub note; deep dives sit next to it, and `case-studies/` or `hands-on/` hold worked examples
+- **Sub-topic folders** — each note gets its own folder with the hub note; in Topics, deep dives go in `deep-dives/`; in Technologies, they sit next to the hub note (AWS groups them in `services/`). `case-studies/` or `hands-on/` hold worked examples. Short topic overviews (e.g. `deployment-targets/`) may keep their guides next to the hub
 - **`assets/`** — images only (`assets/images/`), never notes
-- **Unique filenames** — no two notes share a name, so Obsidian short links stay unambiguous (e.g. `deploy-ec2.md` vs `technologies/aws/services/ec2.md`)
-- **Tags** — `#topic`, `#devops`, `#technology` for graph filtering
-- **Wikilinks** — Obsidian resolves short names; full paths work on GitHub
+- **Unique filenames** — no two notes share a name, so short names stay unambiguous (e.g. `deploy-ec2.md` vs `technologies/aws/services/ec2.md`)
+- **Tags** — for graph filtering: by area (`#topic`, `#devops`, `#technology`, `#language`), by kind (`#meta` for index notes, `#deep-dive`, `#case-study`), plus tool tags such as `#aws` or `#docker`
+- **Links** — relative Markdown links and image embeds, not `[[wikilinks]]`, so they work in both Obsidian and GitHub
 
 ---
 ## External resources

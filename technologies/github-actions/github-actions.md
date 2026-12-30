@@ -29,6 +29,12 @@ GitHub Actions is GitHub’s built-in CI/CD platform. You define workflows in YA
 
 ---
 
+## Example Workflow
+
+![github-actions](assets/images/github-actions.png)
+
+---
+
 ## Core Concepts
 
 - **Workflow**: A single automated process defined in a YAML file (e.g. `ci.yml`), versioned with the repo. Must be defined in the `.github/workflows` folder.

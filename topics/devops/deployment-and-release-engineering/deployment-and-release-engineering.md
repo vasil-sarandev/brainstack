@@ -10,9 +10,9 @@ Concept notes live here; tool-specific details stay under [technologies](../../.
 ## Resources
 
 - **Deep Dives**
-	- [Deployment Strategies](deployment-strategies.md)
-	- [Autoscaling](autoscaling.md)
-	- [Traffic Routing & Service Discovery](traffic-routing-and-service-discovery.md)
-	- [Feature Flags](feature-flags.md)
-	- [Rollbacks](rollbacks.md)
+	- [Deployment Strategies](deep-dives/deployment-strategies.md)
+	- [Autoscaling](deep-dives/autoscaling.md)
+	- [Traffic Routing & Service Discovery](deep-dives/traffic-routing-and-service-discovery.md)
+	- [Feature Flags](deep-dives/feature-flags.md)
+	- [Rollbacks](deep-dives/rollbacks.md)
 

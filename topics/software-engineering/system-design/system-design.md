@@ -9,7 +9,7 @@ In software engineering, system design is a phase in the software development pr
 ## Resources
 
 - **Deep Dives**
-  - [How to do a System Design of a Software Application](how-to-do-a-system-design.md)
+  - [How to do a System Design of a Software Application](deep-dives/how-to-do-a-system-design.md)
 
 - **Case Studies**
   - [TicketMaster System Design](case-studies/system-design-ticketmaster.md)

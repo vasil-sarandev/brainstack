@@ -40,7 +40,7 @@ flowchart LR
 | `consumer-b` | `node dist/consumers/b/index.js`    | None     | Consumer lag              |
 | `cron`       | `node dist/jobs/index.js`           | None     | Fixed (usually 1 replica) |
 
-- **Read/write split** — read API points at [DB reader instances](../../software-engineering/databases/scaling-databases.md), write API at the writer. Routed by HTTP method or path at the ALB / Ingress ([traffic routing](../deployment-and-release-engineering/traffic-routing-and-service-discovery.md)).
+- **Read/write split** — read API points at [DB reader instances](../../software-engineering/databases/deep-dives/scaling-databases.md), write API at the writer. Routed by HTTP method or path at the ALB / Ingress ([traffic routing](../deployment-and-release-engineering/deep-dives/traffic-routing-and-service-discovery.md)).
 - **Consumers** — no public ingress; max useful replicas ≈ topic **partition count** ([Kafka — Partitions & Consumer Scaling](../../../technologies/apache-kafka/apache-kafka.md#partitions--consumer-scaling)).
 
 ---
@@ -107,10 +107,10 @@ containers:
 
 | Benefit                   | What it buys you                                                                             |
 | ------------------------- | -------------------------------------------------------------------------------------------- |
-| **Independent scaling**   | API scales on traffic, consumers on lag — no paying for API replicas to drain a backlog ([Autoscaling](../deployment-and-release-engineering/autoscaling.md)) |
+| **Independent scaling**   | API scales on traffic, consumers on lag — no paying for API replicas to drain a backlog ([Autoscaling](../deployment-and-release-engineering/deep-dives/autoscaling.md)) |
 | **Fault isolation**       | A stuck or crash-looping consumer doesn't take down the API                                   |
 | **Right-sized resources** | Per-role CPU/memory requests and limits                                                      |
-| **Independent rollouts**  | Roll out / roll back one role at a time ([Deployment Strategies](../deployment-and-release-engineering/deployment-strategies.md), [Rollbacks](../deployment-and-release-engineering/rollbacks.md)) |
+| **Independent rollouts**  | Roll out / roll back one role at a time ([Deployment Strategies](../deployment-and-release-engineering/deep-dives/deployment-strategies.md), [Rollbacks](../deployment-and-release-engineering/deep-dives/rollbacks.md)) |
 | **Clear observability**   | Dashboards and alarms per role instead of one blended process                                |
 
 ---

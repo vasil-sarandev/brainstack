@@ -1,5 +1,7 @@
 # Behavioral Design Patterns
 
+#deep-dive
+
 This type of design patterns provide solution for the better interaction between objects, how to provide lose coupling, and flexibility to extend easily in future.
 
 ---

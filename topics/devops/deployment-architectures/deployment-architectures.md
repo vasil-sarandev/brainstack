@@ -2,7 +2,7 @@
 
 #devops
 
-**How** an application is split into deployable units — one process, one image run as many roles, or many independently built services. Distinct from [deployment targets](../deployment-targets/deployment-targets.md) (where it runs) and [rollout strategies](../deployment-and-release-engineering/deployment-strategies.md) (how a new version replaces the old one).
+**How** an application is split into deployable units — one process, one image run as many roles, or many independently built services. Distinct from [deployment targets](../deployment-targets/deployment-targets.md) (where it runs) and [rollout strategies](../deployment-and-release-engineering/deep-dives/deployment-strategies.md) (how a new version replaces the old one).
 
 Parent hub: [DevOps](../devops.md). Code-level styles: [Software Design and Architecture — Architectural Styles](../../software-engineering/software-design-and-architecture/software-design-and-architecture.md#architectural-styles).
 

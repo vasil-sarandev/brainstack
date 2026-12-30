@@ -37,7 +37,7 @@ Production never runs `git pull && npm install` (or `docker build`) on the serve
 
 **CodeDeploy** — push artifact to S3; CodeDeploy agent on instances pulls, stops old version, starts new one. Supports rolling and blue/green at the instance layer.
 
-**Docker on EC2 via SSM Run Command** — install Docker on the VM, pull from ECR, `docker run` triggered remotely by CI over [SSM Run Command](../../../technologies/aws/services/ssm.md) — no SSH key, no open port 22, no agent-based orchestrator. You own restarts (`--restart unless-stopped`), health (target group health checks, not an orchestrator's), and placement (one fixed instance, no automatic rescheduling) yourself. A deliberate choice for "I want a container running on a box I fully control," not a lesser version of ECS — but if you need multiple replicas, zero-downtime rolling deploys across instances, or auto-healing, that's exactly what ECS/EKS automate for you (see [ECS vs EC2, concretely](#ecs-vs-ec2-concretely) below).
+**Docker on EC2 via SSM Run Command** — install Docker on the VM, pull from ECR, `docker run` triggered remotely by CI over [SSM Run Command](../../../technologies/aws/services/ssm.md) — no SSH key, no open port 22, no agent-based orchestrator. You own restarts (`--restart unless-stopped`), health (target group health checks, not an orchestrator's), and placement (one fixed instance, no automatic rescheduling) yourself. A deliberate choice for "I want a container running on a box I fully control," not a lesser version of ECS — but if you need multiple replicas, zero-downtime rolling deploys across instances, or auto-healing, that's exactly what ECS/EKS automate for you.
 
 ---
 
@@ -63,7 +63,7 @@ Non-containerized:
 
 Or: new AMI / launch template version → ASG instance refresh.
 
-Docker on EC2, via SSM (see [SSM — Run Command for a CI/CD deploy](../../../technologies/aws/services/ssm.md#run-command-for-a-cicd-deploy-conceptual) for the full snippet):
+Docker on EC2, via SSM (the full script is in the [case study](../case-studies/deploy-to-ec2-docker-showtimex.md#7-deploy-script)):
 
 ```yaml
 # after build + push to ECR

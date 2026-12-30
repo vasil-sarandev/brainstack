@@ -2,7 +2,7 @@
 
 #devops
 
-**Where** production workloads run — the compute or hosting layer you deploy _to_. Distinct from [rollout strategies](../deployment-and-release-engineering/deployment-strategies.md) (rolling, blue/green, canary), which describe _how_ a new version replaces the old one on any target.
+**Where** production workloads run — the compute or hosting layer you deploy _to_. Distinct from [rollout strategies](../deployment-and-release-engineering/deep-dives/deployment-strategies.md) (rolling, blue/green, canary), which describe _how_ a new version replaces the old one on any target.
 
 All paths follow the same pipeline: **CI builds once → artifact stored → runtime pulls and runs it**. Only the artifact type and orchestrator change.
 
@@ -57,4 +57,3 @@ Case Studies:
 - [ECS + Kafka (node-modulith)](../case-studies/deploy-to-ecs-node-modulith.md)
 
 - [Docker on EC2 via SSM (showtimex)](../case-studies/deploy-to-ec2-docker-showtimex.md).
-  e-engineering.md)

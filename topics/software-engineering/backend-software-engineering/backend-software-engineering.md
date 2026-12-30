@@ -11,7 +11,7 @@ Related: [Databases](../databases/databases.md) · [System Design](../system-des
 ## Resources
 
 - **Deep Dives**
-  - [Authentication](authentication.md)
+  - [Authentication](deep-dives/authentication.md)
 
 ---
 
