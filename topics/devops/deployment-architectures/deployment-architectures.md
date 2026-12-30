@@ -10,9 +10,9 @@ Parent hub: [DevOps](../devops.md). Code-level styles: [Software Design and Arch
 
 ## Guides
 
-- [Monolith](monolith.md) — one codebase, one image, one process type; scale the whole app
-- [Modular Monolith](modular-monolith.md) — one codebase, one image, many deployments (API, read/write API, consumers, workers)
-- [Microservices](microservices.md) — one image and deployment per service, own data, independent releases
+- [Monolith](deep-dives/monolith.md) — one codebase, one image, one process type; scale the whole app
+- [Modular Monolith](deep-dives/modular-monolith.md) — one codebase, one image, many deployments (API, read/write API, consumers, workers)
+- [Microservices](deep-dives/microservices.md) — one image and deployment per service, own data, independent releases
 
 ---
 

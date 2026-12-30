@@ -4,9 +4,9 @@
 
 **One codebase, one image, one process type.** Every request, background task and integration runs in the same process. To scale, run more copies of the whole app.
 
-Parent: [Deployment Architectures](deployment-architectures.md). Siblings: [Modular Monolith](modular-monolith.md) · [Microservices](microservices.md).
+Parent: [Deployment Architectures](../deployment-architectures.md). Siblings: [Modular Monolith](modular-monolith.md) · [Microservices](microservices.md).
 
-**Repo:** https://github.com/vasil-sarandev/showtimex — case study: [Deploy showtimex to EC2 with Docker](../case-studies/deploy-to-ec2-docker-showtimex.md)
+**Repo:** https://github.com/vasil-sarandev/showtimex — case study: [Deploy showtimex to EC2 with Docker](../../case-studies/deploy-to-ec2-docker-showtimex.md)
 
 ---
 ## Shape
@@ -29,11 +29,11 @@ flowchart LR
 
 | Concern           | Monolith                                                                                       |
 | ----------------- | ---------------------------------------------------------------------------------------------- |
-| **Target**        | Single VM, ASG behind ALB, or one ECS service ([Deployment targets](../deployment-targets/deployment-targets.md)) |
-| **Scale out**     | More identical copies behind the load balancer ([Autoscaling](../deployment-and-release-engineering/deep-dives/autoscaling.md)) |
+| **Target**        | Single VM, ASG behind ALB, or one ECS service ([Deployment targets](../../deployment-targets/deployment-targets.md)) |
+| **Scale out**     | More identical copies behind the load balancer ([Autoscaling](../../deployment-and-release-engineering/deep-dives/autoscaling.md)) |
 | **Scale up**      | Bigger instance — often the first and cheapest move                                             |
-| **Database**      | Usually the first bottleneck — read replicas, connection pooling ([Scaling Databases](../../software-engineering/databases/deep-dives/scaling-databases.md)) |
-| **Rollout**       | Rolling / blue-green of the whole app ([Deployment Strategies](../deployment-and-release-engineering/deep-dives/deployment-strategies.md)) |
+| **Database**      | Usually the first bottleneck — read replicas, connection pooling ([Scaling Databases](../../../software-engineering/databases/deep-dives/scaling-databases.md)) |
+| **Rollout**       | Rolling / blue-green of the whole app ([Deployment Strategies](../../deployment-and-release-engineering/deep-dives/deployment-strategies.md)) |
 | **Background work** | In-process (timers, in-memory queues) — competes with request handling for CPU/memory         |
 
 showtimex in production: one EC2 instance running one container, ALB in front, RDS Postgres in a private subnet, deployed via GitHub Actions → ECR → SSM Run Command.

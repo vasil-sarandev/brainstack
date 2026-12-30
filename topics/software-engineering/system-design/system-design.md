@@ -105,7 +105,7 @@ Backpressure is a mechanism that allows an overloaded consumer to signal the pro
 - **Buffer** - Extra work waits in a queue. Handles short spikes, but if the overload is constant it only delays the problem. Queues should be **bounded**, so that a full queue triggers one of the other strategies.
 - **Drop (Load Shedding)** - Excess work is rejected or discarded, so the rest can still be processed. Suitable when losing some data is acceptable, e.g. metrics, or when the client can retry later.
 - **Overflow (Spillover)** - Once the queue reaches its limit, new work is routed to another queue or consumer pool. Nothing is lost and the producer is not slowed down, but the overflow competes with the other work there (**Noisy Neighbour**). E.g. bulk import jobs go to a dedicated queue, and to the regular queues once it's full.
-- **Scale the consumer** - Add more consumers, typically based on queue depth or consumer lag. See [Autoscaling](../../devops/deployment-and-release-engineering/autoscaling.md).
+- **Scale the consumer** - Add more consumers, typically based on queue depth or consumer lag. See [Autoscaling](../../devops/deployment-and-release-engineering/deep-dives/autoscaling.md).
 
 
 **Push vs Pull:** In pull-based systems (e.g. Kafka, SQS), consumers fetch messages at their own pace, so they are not overwhelmed, but the backlog grows in the broker and has to be monitored. In services where work is added between services or push-based systems (e.g. RabbitMQ), the number of unacknowledged messages per consumer has to be limited (prefetch).

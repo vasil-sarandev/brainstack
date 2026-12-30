@@ -4,7 +4,7 @@
 
 Run workloads on a **VM you manage directly** — compiled binaries, JARs, interpreted apps under systemd, or Docker containers. The artifact type doesn't dictate this target; what does is wanting full control over the host instead of handing placement/restarts/scaling to an orchestrator (ECS/EKS) or a PaaS.
 
-Case study: [Deploy showtimex to EC2 with Docker](../case-studies/deploy-to-ec2-docker-showtimex.md).
+Case study: [Deploy showtimex to EC2 with Docker](../../case-studies/deploy-to-ec2-docker-showtimex.md).
 
 ---
 
@@ -31,13 +31,13 @@ Production never runs `git pull && npm install` (or `docker build`) on the serve
 
 ## Common patterns
 
-**Single instance** — one EC2, systemd unit or process manager (or a single long-running Docker container with `--restart unless-stopped`), Elastic IP or Route 53 A record. Simplest; no auto-healing. Fine for low-traffic services or a single-instance test/hobby deploy — see the [case study](../case-studies/deploy-to-ec2-docker-showtimex.md) for one built this way end to end.
+**Single instance** — one EC2, systemd unit or process manager (or a single long-running Docker container with `--restart unless-stopped`), Elastic IP or Route 53 A record. Simplest; no auto-healing. Fine for low-traffic services or a single-instance test/hobby deploy — see the [case study](../../case-studies/deploy-to-ec2-docker-showtimex.md) for one built this way end to end.
 
 **ASG + ALB** — stateless API behind an Application Load Balancer; Auto Scaling Group replaces unhealthy instances and scales count. Standard production pattern for JVM/Node APIs.
 
 **CodeDeploy** — push artifact to S3; CodeDeploy agent on instances pulls, stops old version, starts new one. Supports rolling and blue/green at the instance layer.
 
-**Docker on EC2 via SSM Run Command** — install Docker on the VM, pull from ECR, `docker run` triggered remotely by CI over [SSM Run Command](../../../technologies/aws/services/ssm.md) — no SSH key, no open port 22, no agent-based orchestrator. You own restarts (`--restart unless-stopped`), health (target group health checks, not an orchestrator's), and placement (one fixed instance, no automatic rescheduling) yourself. A deliberate choice for "I want a container running on a box I fully control," not a lesser version of ECS — but if you need multiple replicas, zero-downtime rolling deploys across instances, or auto-healing, that's exactly what ECS/EKS automate for you.
+**Docker on EC2 via SSM Run Command** — install Docker on the VM, pull from ECR, `docker run` triggered remotely by CI over [SSM Run Command](../../../../technologies/aws/services/ssm.md) — no SSH key, no open port 22, no agent-based orchestrator. You own restarts (`--restart unless-stopped`), health (target group health checks, not an orchestrator's), and placement (one fixed instance, no automatic rescheduling) yourself. A deliberate choice for "I want a container running on a box I fully control," not a lesser version of ECS — but if you need multiple replicas, zero-downtime rolling deploys across instances, or auto-healing, that's exactly what ECS/EKS automate for you.
 
 ---
 
@@ -63,7 +63,7 @@ Non-containerized:
 
 Or: new AMI / launch template version → ASG instance refresh.
 
-Docker on EC2, via SSM (the full script is in the [case study](../case-studies/deploy-to-ec2-docker-showtimex.md#7-deploy-script)):
+Docker on EC2, via SSM (the full script is in the [case study](../../case-studies/deploy-to-ec2-docker-showtimex.md#7-deploy-script)):
 
 ```yaml
 # after build + push to ECR

@@ -4,7 +4,7 @@
 
 Run containers on **managed Kubernetes** (AWS EKS). Workloads are declared as Deployments, Services, Ingress, and optionally Helm releases — same model as any K8s cluster.
 
-Parent: [Deployment targets](deployment-targets.md). Service details: [AWS EKS](../../../technologies/aws/services/eks.md), [Kubernetes](../../../technologies/kubernetes/kubernetes.md).
+Parent: [Deployment targets](../deployment-targets.md). Service details: [AWS EKS](../../../../technologies/aws/services/eks.md), [Kubernetes](../../../../technologies/kubernetes/kubernetes.md).
 
 ---
 
@@ -16,7 +16,7 @@ CI: docker build → push to ECR (:git-sha)
   → kubectl apply  OR  helm upgrade  OR  ArgoCD sync
 ```
 
-GitOps ([ArgoCD](../../../technologies/kubernetes/argocd.md), Flux) watches the repo and reconciles cluster state — deploy config often lives beside the app or in an infra repo.
+GitOps ([ArgoCD](../../../../technologies/kubernetes/argocd.md), Flux) watches the repo and reconciles cluster state — deploy config often lives beside the app or in an infra repo.
 
 ---
 

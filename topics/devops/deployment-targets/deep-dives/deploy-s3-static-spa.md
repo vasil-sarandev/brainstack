@@ -4,7 +4,7 @@
 
 Host a **frontend single-page app** (React, Vue, Vite, Next.js static export) as static files — no server process. API runs elsewhere ([ECS](deploy-ecs.md), [EC2](deploy-ec2.md), etc.).
 
-Parent: [Deployment targets](deployment-targets.md).
+Parent: [Deployment targets](../deployment-targets.md).
 
 ---
 

@@ -4,7 +4,7 @@
 
 AWS-native **container** orchestration: task definitions, services, Fargate. Typical path for Dockerized APIs and workers when you do not want to operate Kubernetes.
 
-Case study: [node-modulith on AWS ECS](../case-studies/deploy-to-ecs-node-modulith.md)
+Case study: [node-modulith on AWS ECS](../../case-studies/deploy-to-ecs-node-modulith.md)
 
 ---
 
@@ -37,7 +37,7 @@ Public HTTP: **ALB** → target group → tasks in private subnets.
 
 A single ECR tag can back multiple ECS services with different `command` overrides — API vs background workers vs Kafka consumers. Each service deploys and scales independently.
 
-See [deploy-to-ecs-node-modulith](../case-studies/deploy-to-ecs-node-modulith.md)
+See [deploy-to-ecs-node-modulith](../../case-studies/deploy-to-ecs-node-modulith.md)
 
 ---
 
@@ -46,7 +46,7 @@ See [deploy-to-ecs-node-modulith](../case-studies/deploy-to-ecs-node-modulith.md
 - Runtime env in task definition; secrets from SSM / Secrets Manager
 - **Task execution role** — pull ECR, write logs
 - **Task role** — app calls AWS APIs at runtime
-- CI: GitHub **OIDC** → IAM role (`ecr:*` push, later `ecs:UpdateService`) — [ECR push via GitHub Actions (OIDC)](../../../technologies/github-actions/hands-on/ecr-github-actions-oidc.md)
+- CI: GitHub **OIDC** → IAM role (`ecr:*` push, later `ecs:UpdateService`) — [ECR push via GitHub Actions (OIDC)](../../../../technologies/github-actions/hands-on/ecr-github-actions-oidc.md)
 
 ---
 

@@ -12,10 +12,10 @@ Parent hub: [DevOps](../devops.md).
 
 ## Guides
 
-- [Deploy to EC2](deploy-ec2.md) — JARs, binaries, systemd, CodeDeploy, ASG + ALB, **or Docker via SSM Run Command**
-- [Deploy to ECS](deploy-ecs.md) — Docker on Fargate, ECR, task definitions, services
-- [Deploy to EKS](deploy-eks.md) — Kubernetes Deployments, Helm, GitOps
-- [Deploy static SPA to S3](deploy-s3-static-spa.md) — frontend build → S3 + CloudFront
+- [Deploy to EC2](deep-dives/deploy-ec2.md) — JARs, binaries, systemd, CodeDeploy, ASG + ALB, **or Docker via SSM Run Command**
+- [Deploy to ECS](deep-dives/deploy-ecs.md) — Docker on Fargate, ECR, task definitions, services
+- [Deploy to EKS](deep-dives/deploy-eks.md) — Kubernetes Deployments, Helm, GitOps
+- [Deploy static SPA to S3](deep-dives/deploy-s3-static-spa.md) — frontend build → S3 + CloudFront
 
 ---
 
@@ -45,12 +45,12 @@ Service reference (IAM, networking, scaling): [Amazon Web Services](../../../tec
 
 | Situation                                                                         | Lean toward                                                                    |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Spring Boot JAR, no containers yet                                                | [EC2](deploy-ec2.md) (+ ASG + ALB) or containerize later                              |
-| Node/Go API in Docker, AWS-native ops                                             | [ECS](deploy-ecs.md) Fargate                                                          |
-| Docker app, want full VM control, single instance is fine, no orchestrator needed | [EC2](deploy-ec2.md) + Docker via SSM Run Command                                     |
-| Team standard is Helm + K8s operators                                             | [EKS](deploy-eks.md)                                                                  |
-| React/Vite SPA, API elsewhere                                                     | [S3 static SPA](deploy-s3-static-spa.md)                                              |
-| One image, API + workers ([modular monolith](../deployment-architectures/modular-monolith.md)) | [ECS](deploy-ecs.md) or [EKS](deploy-eks.md) — multiple services/Deployments, same image tag |
+| Spring Boot JAR, no containers yet                                                | [EC2](deep-dives/deploy-ec2.md) (+ ASG + ALB) or containerize later                              |
+| Node/Go API in Docker, AWS-native ops                                             | [ECS](deep-dives/deploy-ecs.md) Fargate                                                          |
+| Docker app, want full VM control, single instance is fine, no orchestrator needed | [EC2](deep-dives/deploy-ec2.md) + Docker via SSM Run Command                                     |
+| Team standard is Helm + K8s operators                                             | [EKS](deep-dives/deploy-eks.md)                                                                  |
+| React/Vite SPA, API elsewhere                                                     | [S3 static SPA](deep-dives/deploy-s3-static-spa.md)                                              |
+| One image, API + workers ([modular monolith](../deployment-architectures/deep-dives/modular-monolith.md)) | [ECS](deep-dives/deploy-ecs.md) or [EKS](deep-dives/deploy-eks.md) — multiple services/Deployments, same image tag |
 
 Case Studies:
 

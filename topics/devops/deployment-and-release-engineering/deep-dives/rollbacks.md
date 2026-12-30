@@ -100,6 +100,6 @@ See [node-modulith case study](../../case-studies/deploy-to-ecs-node-modulith.md
 - [Deployment Strategies](deployment-strategies.md) — blue/green enables instant traffic flip back
 - [Feature Flags](feature-flags.md)
 - [GitHub Actions](../../../../technologies/github-actions/github-actions.md) — CI that tags builds
-- [ECS](../../deployment-targets/deploy-ecs.md)
+- [ECS](../../deployment-targets/deep-dives/deploy-ecs.md)
 
 ---
